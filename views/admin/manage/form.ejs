@@ -1,0 +1,58 @@
+<%- include('../../partials/admin_header') %>
+
+<a href="/admin/manage" class="muted">&larr; Back to Manage Administrator</a>
+
+<h1 style="margin-top:10px;"><%= title %></h1>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<form method="POST" action="<%= admin.id ? '/admin/manage/' + admin.id + '/edit' : '/admin/manage/new' %>" class="card">
+  <div class="field">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="<%= admin.name || '' %>" required />
+  </div>
+
+  <% if (!admin.id) { %>
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" value="<%= admin.email || '' %>" required />
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required minlength="6" />
+    </div>
+  <% } %>
+
+  <div class="field">
+    <label for="rank_title">Rank / title</label>
+    <select id="rank_title" name="rank_title">
+      <option value="">Select a rank</option>
+      <% ranks.forEach(function(r) { %>
+        <option value="<%= r %>" <%= admin.rank_title === r ? 'selected' : '' %>><%= r %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <% if (!admin.is_main) { %>
+    <div class="field">
+      <label>Section access</label>
+      <div class="row-gap" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.querySelectorAll('.perm-toggle').forEach(function(cb){cb.checked=true;})">Give full access</button>
+      </div>
+      <div class="pill-toggle-group">
+        <% const current = (admin.permissions || '').split(','); %>
+        <% sections.forEach(function(s) { %>
+          <input type="checkbox" class="perm-toggle" id="perm-<%= s %>" name="permissions" value="<%= s %>" <%= current.includes(s) ? 'checked' : '' %> />
+          <label for="perm-<%= s %>"><%= s.charAt(0).toUpperCase() + s.slice(1) %></label>
+        <% }) %>
+      </div>
+      <div class="hint">Unchecked sections will be restricted for this admin.</div>
+    </div>
+  <% } %>
+
+  <button type="submit" class="btn btn-primary"><%= admin.id ? 'Save changes' : 'Add admin' %></button>
+</form>
+
+<%- include('../../partials/admin_footer') %>

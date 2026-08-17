@@ -1,0 +1,30 @@
+<%- include('../partials/admin_header') %>
+
+<a href="/admin" class="muted">&larr; Back to dashboard</a>
+
+<h1 style="margin-top:10px;">Recent Registrations</h1>
+<p class="muted">Every student sign-up, most recent first.</p>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Program</th><th>School</th><th>Code used</th><th>Registered</th></tr></thead>
+      <tbody>
+        <% registrations.forEach(function(p) { %>
+          <tr>
+            <td><a href="/admin/students/<%= p.id %>"><%= p.name %></a></td>
+            <td><%= p.service %></td>
+            <td><%= p.school %></td>
+            <td class="mono"><%= p.code_used || '—' %></td>
+            <td><%= p.created_at %></td>
+          </tr>
+        <% }) %>
+        <% if (registrations.length === 0) { %>
+          <tr><td colspan="5" class="muted">No registrations yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin_footer') %>

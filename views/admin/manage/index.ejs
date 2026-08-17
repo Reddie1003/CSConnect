@@ -1,0 +1,38 @@
+<%- include('../../partials/admin_header') %>
+
+<div class="flex-between">
+  <h1 style="margin-bottom:0;">Manage Administrator</h1>
+  <a href="/admin/manage/new" class="btn btn-primary">Add admin</a>
+</div>
+<p class="muted">Add staff accounts, set their rank, and choose which sections they can access.</p>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Rank</th><th>Access</th><th></th></tr></thead>
+      <tbody>
+        <% admins.forEach(function(a) { %>
+          <tr>
+            <td><%= a.name %><% if (a.is_main) { %> <span class="pill pill-amber">Main</span><% } %></td>
+            <td><%= a.email %></td>
+            <td><%= a.rank_title || '—' %></td>
+            <td><%= a.is_main ? 'Full access' : ((a.permissions || '').split(',').filter(Boolean).length + ' section(s)') %></td>
+            <td class="row-gap">
+              <a href="/admin/manage/<%= a.id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+              <% if (!a.is_main) { %>
+                <form method="POST" action="/admin/manage/<%= a.id %>/make-main" onsubmit="return confirm('Make this admin a main admin too? They will get full access and the ability to manage other admins.');">
+                  <button type="submit" class="btn btn-outline btn-sm">Make main admin</button>
+                </form>
+                <form method="POST" action="/admin/manage/<%= a.id %>/remove" onsubmit="return confirm('Remove this admin account?');">
+                  <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../../partials/admin_footer') %>

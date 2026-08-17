@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<div class="narrow">
+  <h1>Manage your Career Spark Connect participants</h1>
+  <p class="muted">For Career Spark Connect staff only.</p>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/admin/login" class="card">
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" required autofocus />
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+    </div>
+    <button type="submit" class="btn btn-dark btn-block">Log In</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,17 @@
+<%- include('../../partials/admin_header') %>
+
+<h1>Messages</h1>
+
+<div class="chat-shell">
+  <%- include('../../partials/admin_chat_sidebar') %>
+  <div class="chat-main">
+    <div class="chat-empty-state">
+      <div>
+        <p style="margin:0 0 10px;">Pick a channel or conversation from the sidebar to start chatting.</p>
+        <% if (adminIsMain) { %><a href="/admin/messages/groups/new" class="btn btn-outline btn-sm">Create a new group chat</a><% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../../partials/admin_footer') %>

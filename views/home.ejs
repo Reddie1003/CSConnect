@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <h1>Your career journey, organized in one place.</h1>
+  <p class="lead">
+    Career Spark Connect is where Career Spark Connect participants register with their
+    invitation code, follow their counseling journey, and stay in touch with their counselor.
+  </p>
+  <div class="hero-actions">
+    <a href="/register" class="btn btn-primary">Sign up with my code</a>
+    <a href="/login" class="btn btn-outline">I already have an account</a>
+  </div>
+
+  <div class="spark-path" aria-hidden="true">
+    <div class="step active"><span class="node"></span><span class="label">Register</span></div>
+    <div class="step"><span class="node"></span><span class="label">Assess</span></div>
+    <div class="step"><span class="node"></span><span class="label">Coach</span></div>
+    <div class="step"><span class="node"></span><span class="label">Grow</span></div>
+  </div>
+</section>
+
+<div class="feature-grid narrow" style="max-width:920px;">
+  <div class="card">
+    <h3>Guided by code</h3>
+    <p>Only people with a code from their counselor can register — no open sign-ups.</p>
+  </div>
+  <div class="card">
+    <h3>Resources on hand</h3>
+    <p>Worksheets, guides and materials for your specific counseling track.</p>
+  </div>
+  <div class="card">
+    <h3>Direct messaging</h3>
+    <p>Ask questions and get updates straight from your counselor.</p>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

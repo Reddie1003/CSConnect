@@ -1,0 +1,36 @@
+<%- include('../partials/admin_header') %>
+
+<h1>Submissions</h1>
+<p class="muted">Worksheets students have submitted, with room for your feedback.</p>
+
+<% if (submissions.length === 0) { %>
+  <div class="empty-state card">No submissions yet — this fills in once students can upload completed worksheets.</div>
+<% } else { %>
+  <div class="stack">
+    <% submissions.forEach(function(s) { %>
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <strong><%= s.participant_name %></strong>
+            <p class="muted" style="margin:2px 0 0;">
+              <% if (s.material_title) { %>For: <strong><%= s.material_title %></strong> · <% } %>
+              <%= s.original_name || 'file' %> · Submitted <%= s.submitted_at %>
+            </p>
+          </div>
+          <a href="<%= s.file_path %>" target="_blank" class="btn btn-outline btn-sm">View file</a>
+        </div>
+
+        <form method="POST" action="/admin/submissions/<%= s.id %>/feedback" style="margin-top:14px;">
+          <div class="field" style="margin-bottom:8px;">
+            <label for="feedback-<%= s.id %>">Feedback</label>
+            <textarea id="feedback-<%= s.id %>" name="feedback" rows="2"><%= s.feedback || '' %></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Save feedback</button>
+          <% if (s.feedback_at) { %><span class="hint">Last updated <%= s.feedback_at %></span><% } %>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/admin_footer') %>

@@ -1,0 +1,79 @@
+<%- include('../partials/admin_header') %>
+
+<a href="/admin/students" class="muted">&larr; Back to students</a>
+
+<div class="flex-between" style="margin-top:10px;">
+  <div>
+    <h1 style="margin-bottom:2px;"><%= participant.name %></h1>
+    <p class="muted"><%= participant.email %> · <%= participant.school %></p>
+  </div>
+  <form method="POST" action="/admin/students/<%= participant.id %>/toggle-active"
+        onsubmit="return confirm('<%= participant.active ? 'Revoke' : 'Restore' %> access for this participant?');">
+    <% if (participant.active) { %>
+      <button type="submit" class="btn btn-danger">Revoke access</button>
+    <% } else { %>
+      <button type="submit" class="btn btn-primary">Restore access</button>
+    <% } %>
+  </form>
+</div>
+
+<div class="card">
+  <table>
+    <tr><th style="width:160px;">Program</th><td><%= participant.service %></td></tr>
+    <tr><th>Status</th><td>
+      <% if (participant.active) { %><span class="pill pill-green">Active</span>
+      <% } else { %><span class="pill pill-red">Revoked</span><% } %>
+    </td></tr>
+    <tr><th>Registered</th><td><%= participant.created_at %></td></tr>
+    <tr><th>Invitation code</th><td class="mono"><%= code ? code.code : '—' %></td></tr>
+  </table>
+</div>
+
+<div class="row-gap">
+  <a href="/admin/messages/dm/<%= participant.id %>" class="btn btn-outline">Message this student</a>
+  <% if (assessment) { %>
+    <a href="/admin/assessments/<%= participant.id %>" class="btn btn-outline">View assessment summary</a>
+  <% } else { %>
+    <a href="/admin/assessments/new?participant_id=<%= participant.id %>" class="btn btn-outline">Add assessment summary</a>
+  <% } %>
+</div>
+
+<div class="card">
+  <div class="section-title"><h3 style="margin:0;">Counseling sessions</h3></div>
+  <% if (sessions.length === 0) { %>
+    <p class="muted">No sessions scheduled yet.</p>
+  <% } else { %>
+    <div class="stack">
+      <% sessions.forEach(function(s) { %>
+        <div>
+          <strong><%= s.title %></strong>
+          <p class="muted" style="margin:2px 0 0;"><span class="event-time-badge">📅 <%= formatEventTime(s.event_time) %></span><% if (s.location) { %> · <%= s.location %><% } %></p>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+  <a href="/admin/events" class="btn btn-outline btn-sm" style="margin-top:12px;">Schedule a session</a>
+</div>
+
+<div class="card">
+  <div class="section-title"><h3 style="margin:0;">Progress notes</h3></div>
+  <form method="POST" action="/admin/students/<%= participant.id %>/progress" class="row-gap" style="margin-bottom:16px;">
+    <textarea name="note" placeholder="Add a progress note visible to the participant…" required style="flex:1;min-width:220px;"></textarea>
+    <button type="submit" class="btn btn-primary">Add note</button>
+  </form>
+
+  <% if (progressNotes.length === 0) { %>
+    <p class="muted">No progress notes yet.</p>
+  <% } else { %>
+    <div class="stack">
+      <% progressNotes.forEach(function(n) { %>
+        <div>
+          <p style="margin:0;"><%= n.note %></p>
+          <div class="hint"><%= n.created_at %></div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/admin_footer') %>

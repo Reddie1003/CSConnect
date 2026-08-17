@@ -1,0 +1,31 @@
+<%
+  const activeGroupId = typeof chat !== 'undefined' && chat ? chat.id : null;
+  const activeDmId = typeof admin !== 'undefined' && admin ? admin.id : null;
+  const groupLabel = (c) => {
+    if (c.type === 'general') return 'General';
+    if (c.type === 'service') return c.service;
+    return c.name;
+  };
+%>
+<aside class="chat-sidebar">
+  <div class="chat-sidebar-section">
+    <div class="chat-sidebar-heading">Channels</div>
+    <% groupChats.forEach(function(c) { %>
+      <a href="/messages/group/<%= c.id %>" class="chat-sidebar-item <%= activeGroupId == c.id ? 'active' : '' %>">
+        <span class="chan-hash">#</span> <%= groupLabel(c) %>
+      </a>
+    <% }) %>
+  </div>
+
+  <div class="chat-sidebar-section">
+    <div class="chat-sidebar-heading">Counselors</div>
+    <% admins.forEach(function(a) { %>
+      <a href="/messages/dm/<%= a.id %>" class="chat-sidebar-item <%= activeDmId == a.id ? 'active' : '' %>">
+        <span class="chat-avatar-sm"><%= a.name.charAt(0).toUpperCase() %></span>
+        <%= a.name %>
+        <% const thread = dmThreads.find(t => t.admin_id === a.id); %>
+        <% if (thread && thread.unread > 0) { %><span class="chat-unread-dot"></span><% } %>
+      </a>
+    <% }) %>
+  </div>
+</aside>

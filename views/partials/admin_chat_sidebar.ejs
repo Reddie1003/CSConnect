@@ -1,0 +1,37 @@
+<%
+  const activeGroupId = typeof chat !== 'undefined' && chat ? chat.id : null;
+  const activeDmId = typeof participant !== 'undefined' && participant ? participant.id : null;
+  const groupLabel = (c) => {
+    if (c.type === 'general') return 'General';
+    if (c.type === 'admin') return 'Admin Team';
+    if (c.type === 'service') return c.service;
+    return c.name;
+  };
+%>
+<aside class="chat-sidebar">
+  <div class="chat-sidebar-section">
+    <div class="chat-sidebar-heading">
+      Channels
+      <% if (adminIsMain) { %><a href="/admin/messages/groups/new" class="chat-add-btn" title="New group chat">+</a><% } %>
+    </div>
+    <% groupChats.forEach(function(c) { %>
+      <a href="/admin/messages/group/<%= c.id %>" class="chat-sidebar-item <%= activeGroupId == c.id ? 'active' : '' %>">
+        <span class="chan-hash">#</span> <%= groupLabel(c) %>
+      </a>
+    <% }) %>
+  </div>
+
+  <div class="chat-sidebar-section">
+    <div class="chat-sidebar-heading">Direct Messages</div>
+    <% if (dmThreads.length === 0) { %>
+      <div class="chat-sidebar-empty">No conversations yet</div>
+    <% } %>
+    <% dmThreads.forEach(function(t) { %>
+      <a href="/admin/messages/dm/<%= t.participant_id %>" class="chat-sidebar-item <%= activeDmId == t.participant_id ? 'active' : '' %>">
+        <span class="chat-avatar-sm"><%= t.name.charAt(0).toUpperCase() %></span>
+        <%= t.name %>
+        <% if (t.unread > 0) { %><span class="chat-unread-dot"></span><% } %>
+      </a>
+    <% }) %>
+  </div>
+</aside>

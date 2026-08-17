@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<div class="narrow">
+  <div class="auth-tabs">
+    <a href="/login">Log In</a>
+    <a href="/register" class="active">Sign Up</a>
+  </div>
+
+  <h1>Sign Up</h1>
+  <p class="muted">Enter the invitation code given to you by your counselor to get started.</p>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/register" class="card">
+    <div class="field">
+      <label for="code">Invitation code</label>
+      <input type="text" id="code" name="code" class="mono" placeholder="CSC-XXXX-XXXX"
+             value="<%= values.code || '' %>" required />
+    </div>
+
+    <div class="field">
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" value="<%= values.name || '' %>" required />
+    </div>
+
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" value="<%= values.email || '' %>" required />
+    </div>
+
+    <div class="field">
+      <label for="school">School</label>
+      <input type="text" id="school" name="school" value="<%= values.school || '' %>" required />
+    </div>
+
+    <div class="field">
+      <label for="service">Program / service</label>
+      <select id="service" name="service" required>
+        <option value="" disabled <%= !values.service ? 'selected' : '' %>>Select one</option>
+        <% services.forEach(function(s) { %>
+          <option value="<%= s %>" <%= values.service === s ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="password">Create a password</label>
+      <input type="password" id="password" name="password" required minlength="6" />
+      <div class="hint">At least 6 characters. You'll use this to log back in.</div>
+    </div>
+
+    <div class="field">
+      <label for="confirm_password">Confirm password</label>
+      <input type="password" id="confirm_password" name="confirm_password" required minlength="6" />
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<div class="narrow">
+  <div class="auth-tabs">
+    <a href="/login" class="active">Log In</a>
+    <a href="/register">Sign Up</a>
+  </div>
+
+  <h1>Log In</h1>
+  <p class="muted">Welcome back — log in with your email and password.</p>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/login" class="card">
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" required autofocus />
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

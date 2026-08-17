@@ -1,0 +1,27 @@
+<%- include('../../partials/admin_header') %>
+
+<h1><%= participant.name %></h1>
+
+<div class="chat-shell">
+  <%- include('../../partials/admin_chat_sidebar') %>
+  <div class="chat-main">
+    <div class="chat-main-header"><%= participant.name %> <span class="muted" style="font-weight:400;font-size:0.8rem;"><%= participant.email %></span></div>
+
+    <div class="chat-thread" data-poll-url="/admin/messages/api/dm/<%= participant.id %>/poll" data-mine-key="admin">
+      <% messages.forEach(function(m) { %>
+        <div class="bubble <%= m.sender === 'admin' ? 'bubble-mine' : 'bubble-theirs' %>" data-id="<%= m.id %>">
+          <%= m.body %>
+          <span class="meta"><%= m.sender === 'admin' ? 'You' : participant.name %> · <%= m.created_at %></span>
+        </div>
+      <% }) %>
+    </div>
+
+    <form class="chat-input-bar" action="/admin/messages/dm/<%= participant.id %>" method="POST">
+      <textarea name="body" placeholder="Message <%= participant.name %>" required></textarea>
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/chat.js"></script>
+<%- include('../../partials/admin_footer') %>

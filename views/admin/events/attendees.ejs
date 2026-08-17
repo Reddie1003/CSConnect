@@ -1,0 +1,43 @@
+<%- include('../../partials/admin_header') %>
+
+<a href="/admin/events?tab=seminars" class="muted">&larr; Back to seminars</a>
+
+<h1 style="margin-top:10px;"><%= seminar.title %></h1>
+<p class="muted"><span class="event-time-badge">📅 <%= formatEventTime(seminar.event_time) %></span><% if (seminar.location) { %> · <%= seminar.location %><% } %></p>
+<p class="muted">Open to all active students by default. Remove anyone who shouldn't attend.</p>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Program</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <% allParticipants.forEach(function(p) { %>
+          <% const isRemoved = removedIds.includes(p.id); %>
+          <tr>
+            <td><%= p.name %></td>
+            <td><%= p.service %></td>
+            <td>
+              <% if (isRemoved) { %><span class="pill pill-gray">Removed</span>
+              <% } else { %><span class="pill pill-green">Attending</span><% } %>
+            </td>
+            <td>
+              <% if (isRemoved) { %>
+                <form method="POST" action="/admin/events/seminars/<%= seminar.id %>/restore-participant">
+                  <input type="hidden" name="participant_id" value="<%= p.id %>" />
+                  <button type="submit" class="btn btn-outline btn-sm">Restore</button>
+                </form>
+              <% } else { %>
+                <form method="POST" action="/admin/events/seminars/<%= seminar.id %>/remove-participant">
+                  <input type="hidden" name="participant_id" value="<%= p.id %>" />
+                  <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../../partials/admin_footer') %>

@@ -1,0 +1,63 @@
+<%- include('../partials/admin_header') %>
+
+<h1>Invitation Codes</h1>
+<p class="muted">Codes are generated from the student's first name and school, so each one is easy to trace back to who it's for.</p>
+
+<div class="card">
+  <form method="POST" action="/admin/codes/generate" class="row-gap" style="align-items:flex-end;">
+    <div class="field" style="min-width:160px;margin-bottom:0;">
+      <label for="first_name">Student's first name</label>
+      <input type="text" id="first_name" name="first_name" required placeholder="e.g. Fidel" />
+    </div>
+    <div class="field" style="min-width:160px;margin-bottom:0;">
+      <label for="school">School</label>
+      <input type="text" id="school" name="school" required placeholder="e.g. Chrisland School" />
+    </div>
+    <div class="field" style="min-width:180px;flex:1;margin-bottom:0;">
+      <label for="service">Program (optional)</label>
+      <select id="service" name="service">
+        <option value="">Any / unspecified</option>
+        <% services.forEach(function(s) { %>
+          <option value="<%= s %>"><%= s %></option>
+        <% }) %>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Generate</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Code</th><th>Program</th><th>Note</th><th>Status</th><th>Used by</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% codes.forEach(function(c) { %>
+          <tr>
+            <td class="mono"><%= c.code %></td>
+            <td><%= c.service || '—' %></td>
+            <td><%= c.note || '—' %></td>
+            <td>
+              <% if (c.used) { %><span class="pill pill-gray">Used</span>
+              <% } else { %><span class="pill pill-green">Available</span><% } %>
+            </td>
+            <td><%= c.used_by_name || '—' %></td>
+            <td>
+              <% if (!c.used) { %>
+                <form method="POST" action="/admin/codes/<%= c.id %>/delete" onsubmit="return confirm('Delete this code?');">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+        <% if (codes.length === 0) { %>
+          <tr><td colspan="6" class="muted">No codes yet. Generate your first one above.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin_footer') %>

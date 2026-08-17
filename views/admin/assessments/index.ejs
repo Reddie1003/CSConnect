@@ -1,0 +1,34 @@
+<%- include('../../partials/admin_header') %>
+
+<div class="flex-between">
+  <h1 style="margin-bottom:0;">Assessment Summaries</h1>
+  <a href="/admin/assessments/new" class="btn btn-primary">Add summary</a>
+</div>
+<p class="muted">A condensed career-assessment summary for each student, matching your printed report format.</p>
+
+<% if (rows.length === 0) { %>
+  <div class="empty-state card">No assessment summaries added yet.</div>
+<% } else { %>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Student</th><th>Favorite career path</th><th>Last updated</th><th></th></tr></thead>
+        <tbody>
+          <% rows.forEach(function(r) { %>
+            <tr>
+              <td><%= r.participant_name %></td>
+              <td><%= r.favorite_path || '—' %></td>
+              <td><%= r.updated_at %></td>
+              <td class="row-gap">
+                <a href="/admin/assessments/<%= r.participant_id %>" class="btn btn-outline btn-sm">View</a>
+                <a href="/admin/assessments/<%= r.participant_id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } %>
+
+<%- include('../../partials/admin_footer') %>

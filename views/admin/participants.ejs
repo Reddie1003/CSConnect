@@ -1,0 +1,54 @@
+<%- include('../partials/admin_header') %>
+
+<div class="flex-between">
+  <h1 style="margin-bottom:0;">Students</h1>
+  <a href="/admin/students/export" class="btn btn-outline btn-sm">Export CSV</a>
+</div>
+
+<form method="GET" action="/admin/students" class="card row-gap" style="align-items:flex-end;margin:20px 0;">
+  <div class="field" style="flex:2;min-width:200px;margin-bottom:0;">
+    <label for="q">Search</label>
+    <input type="text" id="q" name="q" value="<%= q %>" placeholder="Name, email, or school" />
+  </div>
+  <div class="field" style="flex:1;min-width:180px;margin-bottom:0;">
+    <label for="service">Program</label>
+    <select id="service" name="service">
+      <option value="">All programs</option>
+      <% services.forEach(function(s) { %>
+        <option value="<%= s %>" <%= selectedService === s ? 'selected' : '' %>><%= s %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Filter</button>
+  <a href="/admin/students" class="btn btn-outline">Reset</a>
+</form>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>School</th><th>Program</th><th>Status</th><th>Registered</th></tr>
+      </thead>
+      <tbody>
+        <% participants.forEach(function(p) { %>
+          <tr>
+            <td><a href="/admin/students/<%= p.id %>"><%= p.name %></a></td>
+            <td><%= p.email %></td>
+            <td><%= p.school %></td>
+            <td><%= p.service %></td>
+            <td>
+              <% if (p.active) { %><span class="pill pill-green">Active</span>
+              <% } else { %><span class="pill pill-red">Revoked</span><% } %>
+            </td>
+            <td><%= p.created_at %></td>
+          </tr>
+        <% }) %>
+        <% if (participants.length === 0) { %>
+          <tr><td colspan="6" class="muted">No students match your search.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin_footer') %>

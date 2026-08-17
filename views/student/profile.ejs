@@ -1,0 +1,58 @@
+<%- include('../partials/header') %>
+
+<h1>My Profile</h1>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+<% if (typeof success !== 'undefined' && success) { %>
+  <div class="alert alert-success"><%= success %></div>
+<% } %>
+
+<div class="card">
+  <h3 style="margin-top:0;">My info</h3>
+  <form method="POST" action="/profile">
+    <div class="field">
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" value="<%= participant.name %>" required />
+    </div>
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" value="<%= participant.email %>" required />
+    </div>
+    <div class="field">
+      <label for="school">School</label>
+      <input type="text" id="school" name="school" value="<%= participant.school %>" required />
+    </div>
+    <div class="field">
+      <label for="service">Program</label>
+      <select id="service" name="service" required>
+        <% services.forEach(function(s) { %>
+          <option value="<%= s %>" <%= participant.service === s ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Save changes</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Change password</h3>
+  <form method="POST" action="/profile/password">
+    <div class="field">
+      <label for="current_password">Current password</label>
+      <input type="password" id="current_password" name="current_password" required />
+    </div>
+    <div class="field">
+      <label for="new_password">New password</label>
+      <input type="password" id="new_password" name="new_password" required minlength="6" />
+    </div>
+    <div class="field">
+      <label for="confirm_password">Confirm new password</label>
+      <input type="password" id="confirm_password" name="confirm_password" required minlength="6" />
+    </div>
+    <button type="submit" class="btn btn-primary">Update password</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

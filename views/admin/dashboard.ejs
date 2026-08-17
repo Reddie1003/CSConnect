@@ -1,0 +1,79 @@
+<%- include('../partials/admin_header') %>
+
+<h1>Welcome back<%= adminName ? ', ' + adminName.split(' ')[0] : '' %></h1>
+
+<div class="stat-grid">
+  <div class="stat"><div class="num"><%= stats.totalParticipants %></div><div class="label">Students</div></div>
+  <div class="stat"><div class="num"><%= stats.activeParticipants %></div><div class="label">Active</div></div>
+  <div class="stat"><div class="num"><%= stats.unusedCodes %></div><div class="label">Unused codes</div></div>
+  <div class="stat"><div class="num"><%= stats.unreadDMs %></div><div class="label">Unread messages</div></div>
+</div>
+
+<div class="dash-grid">
+  <a href="/admin/logins" class="card preview-card">
+    <span class="card-icon icon-blue">🔑</span>
+    <h3>Recent logins</h3>
+    <p class="muted" style="margin:0;">Who's been logging in lately</p>
+    <div class="preview-pop">
+      <% if (recentLogins.length === 0) { %><div class="pline pempty">No logins yet.</div><% } %>
+      <% recentLogins.forEach(function(l) { %>
+        <div class="pline"><%= l.user_name %> <span class="muted">(<%= l.user_type %>)</span> — <%= l.logged_in_at %></div>
+      <% }) %>
+    </div>
+  </a>
+
+  <a href="/admin/registrations" class="card preview-card">
+    <span class="card-icon icon-orange">📝</span>
+    <h3>Recently registered</h3>
+    <p class="muted" style="margin:0;">New student sign-ups</p>
+    <div class="preview-pop">
+      <% if (recentStudents.length === 0) { %><div class="pline pempty">No students yet.</div><% } %>
+      <% recentStudents.forEach(function(p) { %>
+        <div class="pline"><%= p.name %> — <%= p.service %></div>
+      <% }) %>
+    </div>
+  </a>
+
+  <a href="/admin/events?tab=sessions" class="card preview-card">
+    <span class="card-icon icon-blue">📅</span>
+    <h3>Upcoming sessions</h3>
+    <p class="muted" style="margin:0;">One-on-one counseling appointments</p>
+    <div class="preview-pop">
+      <% if (upcomingSessions.length === 0) { %><div class="pline pempty">Nothing scheduled.</div><% } %>
+      <% upcomingSessions.forEach(function(e) { %>
+        <div class="pline"><%= e.title %> — <%= e.participant_name || '—' %> — <%= formatEventTime(e.event_time) %></div>
+      <% }) %>
+    </div>
+  </a>
+
+  <a href="/admin/events?tab=seminars" class="card preview-card">
+    <span class="card-icon icon-orange">🎤</span>
+    <h3>Seminars</h3>
+    <p class="muted" style="margin:0;">Group workshops open to everyone</p>
+    <div class="preview-pop">
+      <% if (upcomingSeminars.length === 0) { %><div class="pline pempty">Nothing scheduled.</div><% } %>
+      <% upcomingSeminars.forEach(function(e) { %>
+        <div class="pline"><%= e.title %> — <%= formatEventTime(e.event_time) %></div>
+      <% }) %>
+    </div>
+  </a>
+
+  <a href="/admin/submissions" class="card preview-card">
+    <span class="card-icon icon-blue">📤</span>
+    <h3>Recent submissions</h3>
+    <p class="muted" style="margin:0;">Worksheets waiting for review</p>
+    <div class="preview-pop">
+      <% if (recentSubmissions.length === 0) { %><div class="pline pempty">No submissions yet.</div><% } %>
+      <% recentSubmissions.forEach(function(s) { %>
+        <div class="pline"><%= s.participant_name %> — <%= s.original_name || 'file' %> — <%= s.submitted_at %></div>
+      <% }) %>
+    </div>
+  </a>
+</div>
+
+<div class="row-gap" style="margin-top:20px;">
+  <a href="/admin/codes" class="btn btn-primary">Generate invitation codes</a>
+  <a href="/admin/students/export" class="btn btn-outline">Export students (CSV)</a>
+</div>
+
+<%- include('../partials/admin_footer') %>

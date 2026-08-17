@@ -1,0 +1,44 @@
+<%- include('../partials/admin_header') %>
+
+<h1>Announcements</h1>
+<p class="muted">Posted here appear on every student's dashboard — or schedule one to go live later.</p>
+
+<div class="card">
+  <form method="POST" action="/admin/announcements">
+    <div class="field">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" required />
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="3" required></textarea>
+    </div>
+    <div class="field">
+      <label for="publish_at">Publish date &amp; time (optional — leave blank to post immediately)</label>
+      <input type="datetime-local" id="publish_at" name="publish_at" />
+    </div>
+    <button type="submit" class="btn btn-primary">Post announcement</button>
+  </form>
+</div>
+
+<div class="stack">
+  <% announcements.forEach(function(a) { %>
+    <% const isScheduled = a.publish_at && new Date(a.publish_at.replace(' ', 'T')) > new Date(); %>
+    <div class="card flex-between">
+      <div>
+        <strong><%= a.title %></strong>
+        <% if (isScheduled) { %><span class="pill pill-amber">Scheduled for <%= formatEventTime(a.publish_at) %></span><% } %>
+        <p style="margin:4px 0 0;"><%= a.message %></p>
+        <div class="hint"><%= a.created_at %></div>
+      </div>
+      <form method="POST" action="/admin/announcements/<%= a.id %>/delete" onsubmit="return confirm('Delete this announcement?');">
+        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+      </form>
+    </div>
+  <% }) %>
+  <% if (announcements.length === 0) { %>
+    <div class="empty-state card">No announcements yet.</div>
+  <% } %>
+</div>
+
+<%- include('../partials/admin_footer') %>

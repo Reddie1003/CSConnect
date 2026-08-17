@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> · <%= SITE_NAME %> Admin</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/img/favicon-16.png" type="image/png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<%
+  const perms = (typeof adminPermissions !== 'undefined' ? adminPermissions : '').split(',');
+  const can = (section) => adminIsMain || perms.includes(section);
+  const currentPath = typeof currentAdminPath !== 'undefined' ? currentAdminPath : '';
+%>
+  <div class="admin-topbar">
+    <div class="wrap">
+      <a class="brand" href="/admin">
+        <img src="/img/logo.png" alt="<%= SITE_NAME %>" class="brand-logo" />
+      </a>
+      <div class="profile-wrap">
+        <button class="profile-btn" id="profileBtn" type="button">
+          <span class="profile-avatar"><%= (adminName || 'A').charAt(0).toUpperCase() %></span>
+          <%= adminName %>
+        </button>
+        <div class="profile-menu" id="profileMenu">
+          <div class="who">
+            <strong><%= adminName %></strong>
+            <span><%= adminRank || (adminIsMain ? 'Main Administrator' : 'Administrator') %></span>
+          </div>
+          <% if (adminIsMain) { %>
+            <a href="/admin/manage">Manage Administrator</a>
+          <% } else { %>
+            <a href="/admin/account">Manage Account</a>
+          <% } %>
+          <form method="POST" action="/admin/account/delete" onsubmit="return confirm('Delete your own admin account? This cannot be undone.');">
+            <% if (!adminIsMain) { %><button type="submit" class="danger">Delete Account</button><% } %>
+          </form>
+          <a href="/admin/logout">Log Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <a href="/admin" class="<%= currentPath === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+        <% if (can('students')) { %><a href="/admin/students" class="<%= currentPath === 'students' ? 'active' : '' %>">Students</a><% } %>
+        <% if (can('assessments')) { %><a href="/admin/assessments" class="<%= currentPath === 'assessments' ? 'active' : '' %>">Assessment Summaries</a><% } %>
+        <% if (can('events')) { %><a href="/admin/events" class="<%= currentPath === 'events' ? 'active' : '' %>">Events</a><% } %>
+        <% if (can('submissions')) { %><a href="/admin/submissions" class="<%= currentPath === 'submissions' ? 'active' : '' %>">Submissions</a><% } %>
+        <% if (can('messages')) { %><a href="/admin/messages" class="<%= currentPath === 'messages' ? 'active' : '' %>">Messages</a><% } %>
+
+        <div class="group-label">Content</div>
+        <% if (can('resources')) { %><a href="/admin/resources" class="<%= currentPath === 'resources' ? 'active' : '' %>">Resources</a><% } %>
+        <% if (can('announcements')) { %><a href="/admin/announcements" class="<%= currentPath === 'announcements' ? 'active' : '' %>">Announcements</a><% } %>
+        <% if (can('codes')) { %><a href="/admin/codes" class="<%= currentPath === 'codes' ? 'active' : '' %>">Codes</a><% } %>
+      </aside>
+
+      <div class="admin-main">

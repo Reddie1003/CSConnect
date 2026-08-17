@@ -1,0 +1,28 @@
+<%- include('../partials/admin_header') %>
+
+<a href="/admin" class="muted">&larr; Back to dashboard</a>
+
+<h1 style="margin-top:10px;">Recent Logins</h1>
+<p class="muted">Every admin and student login, most recent first.</p>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Type</th><th>When</th></tr></thead>
+      <tbody>
+        <% logins.forEach(function(l) { %>
+          <tr>
+            <td><%= l.user_name %></td>
+            <td><span class="pill <%= l.user_type === 'admin' ? 'pill-amber' : 'pill-green' %>"><%= l.user_type %></span></td>
+            <td><%= l.logged_in_at %></td>
+          </tr>
+        <% }) %>
+        <% if (logins.length === 0) { %>
+          <tr><td colspan="3" class="muted">No logins recorded yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin_footer') %>

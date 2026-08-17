@@ -1,0 +1,161 @@
+<%- include('../partials/header') %>
+
+<div class="flex-between">
+  <div>
+    <h1>Welcome, <%= participant.name.split(' ')[0] %></h1>
+    <p class="muted"><%= participant.service %> · <%= participant.school %></p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px;padding:20px;">
+  <div class="spark-path" aria-hidden="true">
+    <% journey.forEach(function(step) { %>
+      <div class="step <%= step.done ? 'active' : '' %>">
+        <span class="node"></span><span class="label"><%= step.label %></span>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<div class="dash-grid">
+  <a href="/materials" class="card preview-card">
+    <span class="card-icon icon-blue">📚</span>
+    <h3>Resources & Assignments<% if (navNewResources > 0) { %> <span class="pill pill-red"><%= navNewResources %></span><% } %></h3>
+    <p class="muted" style="margin:0;">Materials and worksheets for your program</p>
+    <div class="preview-pop">
+      <div class="pline"><%= navNewResources %> new since your last visit</div>
+    </div>
+  </a>
+
+  <a href="/assessment" class="card preview-card">
+    <span class="card-icon icon-orange">🧭</span>
+    <h3>My Assessment</h3>
+    <p class="muted" style="margin:0;">Your career personality &amp; interest summary</p>
+    <div class="preview-pop">
+      <% if (assessment) { %>
+        <div class="pline">Favorite path: <%= assessment.favorite_path || '—' %></div>
+      <% } else { %>
+        <div class="pline pempty">Not added yet</div>
+      <% } %>
+    </div>
+  </a>
+
+  <a href="/my-events" class="card preview-card">
+    <span class="card-icon icon-blue">📅</span>
+    <h3>Sessions & Seminars</h3>
+    <p class="muted" style="margin:0;">Your full counseling event history</p>
+    <div class="preview-pop">
+      <% if (upcomingSessions.length === 0 && upcomingSeminars.length === 0) { %>
+        <div class="pline pempty">Nothing upcoming</div>
+      <% } %>
+      <% upcomingSessions.concat(upcomingSeminars).slice(0, 4).forEach(function(e) { %>
+        <div class="pline"><%= e.title %> — <%= formatEventTime(e.event_time) %></div>
+      <% }) %>
+    </div>
+  </a>
+
+  <a href="/my-submissions" class="card preview-card">
+    <span class="card-icon icon-orange">📤</span>
+    <h3>My Submissions</h3>
+    <p class="muted" style="margin:0;">Assignments you've turned in</p>
+    <div class="preview-pop">
+      <% if (!latestSubmission) { %>
+        <div class="pline pempty">No submissions yet</div>
+      <% } else { %>
+        <div class="pline"><%= submissionCount %> total submitted</div>
+        <div class="pline">Latest: <%= latestSubmission.submitted_at %></div>
+      <% } %>
+    </div>
+  </a>
+
+  <a href="/messages" class="card preview-card">
+    <span class="card-icon icon-blue">💬</span>
+    <h3>Messages<% if (navUnreadMessages > 0) { %> <span class="pill pill-red"><%= navUnreadMessages %></span><% } %></h3>
+    <p class="muted" style="margin:0;">Group chats &amp; your counselors</p>
+    <div class="preview-pop">
+      <div class="pline"><%= navUnreadMessages %> unread direct message<%= navUnreadMessages === 1 ? '' : 's' %></div>
+    </div>
+  </a>
+
+  <a href="/profile" class="card preview-card">
+    <span class="card-icon icon-orange">👤</span>
+    <h3>My Profile</h3>
+    <p class="muted" style="margin:0;">Edit your info &amp; password</p>
+    <div class="preview-pop">
+      <div class="pline"><%= participant.name %></div>
+      <div class="pline"><%= participant.email %></div>
+    </div>
+  </a>
+</div>
+
+<% if (upcomingSessions.length > 0 || upcomingSeminars.length > 0) { %>
+  <div class="card" style="margin-top:8px;">
+    <div class="section-title"><h3 style="margin:0;">Upcoming sessions</h3></div>
+    <div class="stack">
+      <% upcomingSessions.forEach(function(e) { %>
+        <div>
+          <strong><%= e.title %></strong>
+          <p style="margin:4px 0 0;" class="muted"><span class="event-time-badge">📅 <%= formatEventTime(e.event_time) %></span><% if (e.location) { %> · <%= e.location %><% } %></p>
+          <% if (e.notes) { %><p style="margin:4px 0 0;"><%= e.notes %></p><% } %>
+        </div>
+      <% }) %>
+      <% upcomingSeminars.forEach(function(e) { %>
+        <div class="flex-between">
+          <div>
+            <strong><%= e.title %></strong> <span class="pill pill-amber">Seminar</span>
+            <p style="margin:4px 0 0;" class="muted"><span class="event-time-badge">📅 <%= formatEventTime(e.event_time) %></span><% if (e.location) { %> · <%= e.location %><% } %></p>
+          </div>
+          <form method="POST" action="/events/<%= e.id %>/opt-out" onsubmit="return confirm('Opt out of this seminar?');">
+            <button type="submit" class="btn btn-outline btn-sm">Opt out</button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+<% } %>
+
+<% if (optedOutSeminars.length > 0) { %>
+  <div class="card" style="margin-top:16px;">
+    <div class="section-title"><h3 style="margin:0;font-size:0.95rem;">Seminars you've opted out of</h3></div>
+    <div class="stack">
+      <% optedOutSeminars.forEach(function(e) { %>
+        <div class="flex-between">
+          <div><strong><%= e.title %></strong><p style="margin:4px 0 0;" class="muted"><span class="event-time-badge">📅 <%= formatEventTime(e.event_time) %></span></p></div>
+          <form method="POST" action="/events/<%= e.id %>/opt-in"><button type="submit" class="btn btn-outline btn-sm">Opt back in</button></form>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+<% } %>
+
+<div class="card" style="margin-top:16px;">
+  <div class="section-title"><h3 style="margin:0;">Announcements</h3></div>
+  <% if (announcements.length === 0) { %>
+    <p class="muted">No announcements yet — check back soon.</p>
+  <% } else { %>
+    <div class="stack">
+      <% announcements.forEach(function(a) { %>
+        <div>
+          <strong><%= a.title %></strong>
+          <p style="margin:4px 0 0;"><%= a.message %></p>
+          <div class="hint"><%= a.created_at %></div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<div class="card">
+  <div class="section-title"><h3 style="margin:0;">My progress</h3></div>
+  <% if (progressNotes.length === 0) { %>
+    <p class="muted">Your counselor hasn't added any progress notes yet.</p>
+  <% } else { %>
+    <div class="stack">
+      <% progressNotes.forEach(function(n) { %>
+        <div><p style="margin:0;"><%= n.note %></p><div class="hint"><%= n.created_at %></div></div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

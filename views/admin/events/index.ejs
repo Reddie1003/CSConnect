@@ -1,0 +1,121 @@
+<%- include('../../partials/admin_header') %>
+
+<h1>Events</h1>
+
+<div class="tab-bar">
+  <a href="/admin/events?tab=sessions" class="<%= tab === 'sessions' ? 'active' : '' %>">Sessions</a>
+  <a href="/admin/events?tab=seminars" class="<%= tab === 'seminars' ? 'active' : '' %>">Seminars</a>
+</div>
+
+<% if (tab === 'sessions') { %>
+  <div class="card">
+    <h3 style="margin-top:0;">Schedule a session</h3>
+    <p class="muted" style="margin-top:-8px;">A one-on-one counseling appointment with a specific student.</p>
+    <form method="POST" action="/admin/events/sessions">
+      <div class="field">
+        <label for="s-title">Title</label>
+        <input type="text" id="s-title" name="title" required />
+      </div>
+      <div class="field">
+        <label for="s-participant">Student</label>
+        <select id="s-participant" name="participant_id" required>
+          <option value="">Select a student</option>
+          <% participants.forEach(function(p) { %>
+            <option value="<%= p.id %>"><%= p.name %> — <%= p.service %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-time">Date &amp; time</label>
+        <input type="datetime-local" id="s-time" name="event_time" required />
+      </div>
+      <div class="field">
+        <label for="s-location">Location / link</label>
+        <input type="text" id="s-location" name="location" placeholder="e.g. Google Meet link or office address" />
+      </div>
+      <div class="field">
+        <label for="s-notes">Notes</label>
+        <textarea id="s-notes" name="notes" rows="2"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Schedule session</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Title</th><th>Student</th><th>When</th><th>Location</th><th></th></tr></thead>
+        <tbody>
+          <% sessions.forEach(function(s) { %>
+            <tr>
+              <td><%= s.title %></td>
+              <td><%= s.participant_name || '—' %></td>
+              <td><span class="event-time-badge">📅 <%= formatEventTime(s.event_time) %></span></td>
+              <td><%= s.location || '—' %></td>
+              <td>
+                <form method="POST" action="/admin/events/<%= s.id %>/delete" onsubmit="return confirm('Delete this session?');">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (sessions.length === 0) { %>
+            <tr><td colspan="5" class="muted">No sessions scheduled yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } else { %>
+  <div class="card">
+    <h3 style="margin-top:0;">Schedule a seminar</h3>
+    <p class="muted" style="margin-top:-8px;">A group workshop, open to all students by default.</p>
+    <form method="POST" action="/admin/events/seminars">
+      <div class="field">
+        <label for="sm-title">Title</label>
+        <input type="text" id="sm-title" name="title" required />
+      </div>
+      <div class="field">
+        <label for="sm-time">Date &amp; time</label>
+        <input type="datetime-local" id="sm-time" name="event_time" required />
+      </div>
+      <div class="field">
+        <label for="sm-location">Location / link</label>
+        <input type="text" id="sm-location" name="location" placeholder="e.g. Zoom link or venue" />
+      </div>
+      <div class="field">
+        <label for="sm-notes">Notes</label>
+        <textarea id="sm-notes" name="notes" rows="2"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Schedule seminar</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Title</th><th>When</th><th>Location</th><th></th></tr></thead>
+        <tbody>
+          <% seminars.forEach(function(s) { %>
+            <tr>
+              <td><%= s.title %></td>
+              <td><span class="event-time-badge">📅 <%= formatEventTime(s.event_time) %></span></td>
+              <td><%= s.location || '—' %></td>
+              <td class="row-gap">
+                <a href="/admin/events/seminars/<%= s.id %>/attendees" class="btn btn-outline btn-sm">Attendees</a>
+                <form method="POST" action="/admin/events/<%= s.id %>/delete" onsubmit="return confirm('Delete this seminar?');">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (seminars.length === 0) { %>
+            <tr><td colspan="4" class="muted">No seminars scheduled yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } %>
+
+<%- include('../../partials/admin_footer') %>

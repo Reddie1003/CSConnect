@@ -1,0 +1,71 @@
+<%- include('../partials/admin_header') %>
+
+<h1>Resources</h1>
+<p class="muted">Upload files students can access from their dashboard — plain resources to read, or assignments they submit work back against.</p>
+
+<div class="card">
+  <form method="POST" action="/admin/resources" enctype="multipart/form-data">
+    <div class="field">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" required />
+    </div>
+    <div class="field">
+      <label for="description">Description (optional)</label>
+      <input type="text" id="description" name="description" />
+    </div>
+    <div class="field">
+      <label for="type">Type</label>
+      <select id="type" name="type">
+        <option value="resource">Resource (read-only)</option>
+        <option value="assignment">Assignment (students submit work back)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="service">Program (leave blank to show to everyone)</label>
+      <select id="service" name="service">
+        <option value="">Everyone</option>
+        <% services.forEach(function(s) { %>
+          <option value="<%= s %>"><%= s %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="field">
+      <label for="file">File</label>
+      <label class="file-picker">
+        <input type="file" id="file" name="file" required />
+        <span class="file-picker-box">
+          <span class="file-picker-icon">📁</span>
+          <span class="file-picker-text">
+            <strong>Click to choose a file</strong>
+            <span>or drag one here</span>
+          </span>
+        </span>
+      </label>
+    </div>
+    <button type="submit" class="btn btn-primary">Upload</button>
+  </form>
+</div>
+
+<div class="stack">
+  <% materials.forEach(function(m) { %>
+    <div class="card flex-between">
+      <div>
+        <strong><%= m.title %></strong>
+        <% if (m.type === 'assignment') { %><span class="pill pill-amber">Assignment</span><% } %>
+        <% if (m.description) { %><p style="margin:4px 0 0;" class="muted"><%= m.description %></p><% } %>
+        <div class="hint"><%= m.service || 'Everyone' %> · <%= m.created_at %></div>
+      </div>
+      <div class="row-gap">
+        <a href="<%= m.file_path %>" target="_blank" class="btn btn-outline btn-sm">View</a>
+        <form method="POST" action="/admin/resources/<%= m.id %>/delete" onsubmit="return confirm('Delete this resource?');">
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+  <% if (materials.length === 0) { %>
+    <div class="empty-state card">No resources uploaded yet.</div>
+  <% } %>
+</div>
+
+<%- include('../partials/admin_footer') %>

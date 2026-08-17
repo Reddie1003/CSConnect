@@ -1,0 +1,22 @@
+<%- include('../../partials/admin_header') %>
+
+<a href="/admin/messages" class="muted">&larr; Back to messages</a>
+
+<h1 style="margin-top:10px;">New Group Chat</h1>
+
+<form method="POST" action="/admin/messages/groups" class="card">
+  <div class="field">
+    <label for="name">Group name</label>
+    <input type="text" id="name" name="name" required placeholder="e.g. Scholarship Cohort 2026" />
+  </div>
+  <div class="field">
+    <label for="audience">Who can see this group?</label>
+    <select id="audience" name="audience" required>
+      <option value="students">Students</option>
+      <option value="admin">Admins only</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Create group</button>
+</form>
+
+<%- include('../../partials/admin_footer') %>

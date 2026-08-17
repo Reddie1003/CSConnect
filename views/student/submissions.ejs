@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<h1>My Submissions</h1>
+<p class="muted">Every worksheet you've submitted, with feedback once it's reviewed.</p>
+
+<% if (submissions.length === 0) { %>
+  <div class="empty-state card">You haven't submitted any worksheets yet. Check <a href="/materials">Resources</a> for assignments.</div>
+<% } else { %>
+  <div class="stack">
+    <% submissions.forEach(function(s) { %>
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <strong><%= s.material_title || 'Assignment' %></strong>
+            <p class="muted" style="margin:2px 0 0;"><%= s.original_name %> · Submitted <%= s.submitted_at %></p>
+          </div>
+          <a href="<%= s.file_path %>" target="_blank" class="btn btn-outline btn-sm">View file</a>
+        </div>
+        <% if (s.feedback) { %>
+          <p style="margin:10px 0 0;padding-top:10px;border-top:1px solid var(--border);">
+            <strong>Feedback:</strong> <%= s.feedback %>
+          </p>
+        <% } else { %>
+          <span class="pill pill-amber" style="margin-top:8px;">Awaiting feedback</span>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

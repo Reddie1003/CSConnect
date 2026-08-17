@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+
+<a href="/dashboard" class="muted">&larr; Back to dashboard</a>
+
+<h1 style="margin-top:10px;">My Assessment Summary</h1>
+
+<% if (!assessment) { %>
+  <div class="empty-state card">Your counselor hasn't added your assessment summary yet.</div>
+<% } else { %>
+  <div class="card">
+    <h3 style="margin-top:0;">Career Personality</h3>
+    <div class="pill-display-group">
+      <% (assessment.personality || '').split(',').map(function(s){return s.trim();}).filter(Boolean).forEach(function(p) { %>
+        <span class="pill-display"><%= p %></span>
+      <% }) %>
+      <% if (!assessment.personality) { %><span class="muted">Not set</span><% } %>
+    </div>
+
+    <h3>Career Interest</h3>
+    <div class="pill-display-group">
+      <% (assessment.interest || '').split(',').map(function(s){return s.trim();}).filter(Boolean).forEach(function(p) { %>
+        <span class="pill-display"><%= p %></span>
+      <% }) %>
+      <% if (!assessment.interest) { %><span class="muted">Not set</span><% } %>
+    </div>
+
+    <h3>Career Motivator</h3>
+    <div class="pill-display-group">
+      <% (assessment.motivator || '').split(',').map(function(s){return s.trim();}).filter(Boolean).forEach(function(p) { %>
+        <span class="pill-display"><%= p %></span>
+      <% }) %>
+      <% if (!assessment.motivator) { %><span class="muted">Not set</span><% } %>
+    </div>
+
+    <h3>Learning Style</h3>
+    <div class="pill-display-group">
+      <% (assessment.learning_style || '').split(',').map(function(s){return s.trim();}).filter(Boolean).forEach(function(p) { %>
+        <span class="pill-display"><%= p %></span>
+      <% }) %>
+      <% if (!assessment.learning_style) { %><span class="muted">Not set</span><% } %>
+    </div>
+
+    <h3>Selected Career Clusters</h3>
+    <div class="pill-display-group">
+      <% (assessment.clusters || '').split(',').map(function(s){return s.trim();}).filter(Boolean).forEach(function(p) { %>
+        <span class="pill-display"><%= p %></span>
+      <% }) %>
+      <% if (!assessment.clusters) { %><span class="muted">Not set</span><% } %>
+    </div>
+
+    <h3>Skills &amp; Abilities</h3>
+    <% if (skills.length === 0) { %>
+      <p class="muted">Not set</p>
+    <% } else { %>
+      <% skills.forEach(function(s) { %>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label"><%= s.name %></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:<%= s.percent %>%;"></div></div>
+          <div class="skill-bar-percent"><%= s.percent %>%</div>
+        </div>
+      <% }) %>
+    <% } %>
+
+    <h3>Favorite Career Path</h3>
+    <p><strong><%= assessment.favorite_path || '—' %></strong></p>
+  </div>
+
+  <% if (assessment.notes) { %>
+    <div class="card">
+      <h3 style="margin-top:0;">Notes from your counselor</h3>
+      <p style="margin:0;white-space:pre-line;"><%= assessment.notes %></p>
+    </div>
+  <% } %>
+
+  <% if (assessment.report_file) { %>
+    <a href="<%= assessment.report_file %>" target="_blank" class="btn btn-outline">Download full report (PDF)</a>
+  <% } %>
+<% } %>
+
+<%- include('../partials/footer') %>

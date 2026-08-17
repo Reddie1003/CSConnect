@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> · <%= SITE_NAME %></title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/img/favicon-16.png" type="image/png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="<%= isParticipant ? '/dashboard' : '/' %>">
+        <img src="/img/logo.png" alt="<%= SITE_NAME %>" class="brand-logo" />
+      </a>
+      <nav class="nav-links">
+        <% if (isParticipant) { %>
+          <a href="/dashboard">Dashboard<% if (typeof navNewAnnouncements !== 'undefined' && navNewAnnouncements > 0) { %><span class="badge"><%= navNewAnnouncements %></span><% } %></a>
+          <a href="/materials">Resources<% if (typeof navNewResources !== 'undefined' && navNewResources > 0) { %><span class="badge"><%= navNewResources %></span><% } %></a>
+          <a href="/my-events">Sessions</a>
+          <a href="/my-submissions">Submissions</a>
+          <a href="/messages">Messages<% if (typeof navUnreadMessages !== 'undefined' && navUnreadMessages > 0) { %><span class="badge"><%= navUnreadMessages %></span><% } %></a>
+          <a href="/profile">Profile</a>
+          <a href="/logout">Log Out</a>
+        <% } else { %>
+          <a href="/login">Login</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">

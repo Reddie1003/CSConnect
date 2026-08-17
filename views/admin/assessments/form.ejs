@@ -1,0 +1,133 @@
+<%- include('../../partials/admin_header') %>
+
+<a href="/admin/assessments" class="muted">&larr; Back to assessment summaries</a>
+
+<h1 style="margin-top:10px;"><%= title %></h1>
+
+<form method="POST" action="/admin/assessments" enctype="multipart/form-data" class="card">
+  <div class="field">
+    <label for="participant_id">Student</label>
+    <select id="participant_id" name="participant_id" required <%= selectedParticipantId ? 'disabled' : '' %>>
+      <option value="">Select a student</option>
+      <% participants.forEach(function(p) { %>
+        <option value="<%= p.id %>" <%= String(selectedParticipantId) === String(p.id) ? 'selected' : '' %>><%= p.name %></option>
+      <% }) %>
+    </select>
+    <% if (selectedParticipantId) { %>
+      <input type="hidden" name="participant_id" value="<%= selectedParticipantId %>" />
+    <% } %>
+  </div>
+
+  <div class="field">
+    <label>Career Personality</label>
+    <% options.PERSONALITY_DIMENSIONS.forEach(function(dim) { %>
+      <div class="dim-block">
+        <div class="pill-toggle-group">
+          <% dim.options.forEach(function(opt, i) { %>
+            <input type="radio" id="dim-<%= dim.key %>-<%= i %>" name="personality_<%= dim.key %>" value="<%= opt %>"
+              <%= selected.personality.includes(opt) ? 'checked' : '' %> />
+            <label for="dim-<%= dim.key %>-<%= i %>"><%= opt %></label>
+          <% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="field">
+    <label>Career Interest</label>
+    <div class="pill-toggle-group">
+      <% options.INTERESTS.forEach(function(opt, i) { %>
+        <input type="checkbox" id="int-<%= i %>" name="interest" value="<%= opt %>" <%= selected.interest.includes(opt) ? 'checked' : '' %> />
+        <label for="int-<%= i %>"><%= opt %></label>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Career Motivator</label>
+    <div class="pill-toggle-group">
+      <% options.MOTIVATORS.forEach(function(opt, i) { %>
+        <input type="checkbox" id="mot-<%= i %>" name="motivator" value="<%= opt %>" <%= selected.motivator.includes(opt) ? 'checked' : '' %> />
+        <label for="mot-<%= i %>"><%= opt %></label>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Learning Style</label>
+    <div class="pill-toggle-group">
+      <% options.LEARNING_STYLES.forEach(function(opt, i) { %>
+        <input type="checkbox" id="learn-<%= i %>" name="learning_style" value="<%= opt %>" <%= selected.learning_style.includes(opt) ? 'checked' : '' %> />
+        <label for="learn-<%= i %>"><%= opt %></label>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Selected Career Clusters</label>
+    <div class="pill-toggle-group">
+      <% options.CLUSTERS.forEach(function(opt, i) { %>
+        <input type="checkbox" id="clu-<%= i %>" name="clusters" value="<%= opt %>" <%= selected.clusters.includes(opt) ? 'checked' : '' %> />
+        <label for="clu-<%= i %>"><%= opt %></label>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Skills &amp; Abilities</label>
+    <div class="card" style="background:var(--paper);">
+      <% options.DEFAULT_SKILLS.forEach(function(name, i) { %>
+        <% const existing = skills.find(function(s) { return s.name === name; }); %>
+        <div class="skill-row">
+          <input type="checkbox" id="skill-<%= i %>" name="skill_<%= i %>_included" <%= existing ? 'checked' : '' %> />
+          <label for="skill-<%= i %>" class="skill-name-label"><%= name %></label>
+          <input type="range" min="0" max="100" name="skill_<%= i %>_percent" value="<%= existing ? existing.percent : 50 %>"
+                 oninput="this.nextElementSibling.textContent = this.value + '%'" />
+          <span class="skill-percent"><%= existing ? existing.percent : 50 %>%</span>
+        </div>
+      <% }) %>
+
+      <% for (let i = 0; i < 3; i++) { %>
+        <div class="skill-row custom-skill-row">
+          <input type="text" name="custom_skill_name" placeholder="Add your own skill…" />
+          <input type="range" min="0" max="100" name="custom_skill_percent" value="50"
+                 oninput="this.nextElementSibling.textContent = this.value + '%'" />
+          <span class="skill-percent">50%</span>
+        </div>
+      <% } %>
+    </div>
+    <div class="hint">Check a skill to include it, then set its percentage with the slider. Use the blank rows to add your own.</div>
+  </div>
+
+  <div class="field">
+    <label for="favorite_path">Favorite Career Path</label>
+    <input type="text" id="favorite_path" name="favorite_path" value="<%= summary.favorite_path || '' %>"
+           placeholder="e.g. Mass Communication" />
+  </div>
+
+  <div class="field">
+    <label for="notes">Notes for the student (optional)</label>
+    <textarea id="notes" name="notes" rows="2"><%= summary.notes || '' %></textarea>
+  </div>
+
+  <div class="field">
+    <label for="report_file">Full report PDF (optional)</label>
+    <label class="file-picker">
+      <input type="file" id="report_file" name="report_file" accept="application/pdf" />
+      <span class="file-picker-box">
+        <span class="file-picker-icon">📄</span>
+        <span class="file-picker-text">
+          <strong>Click to choose a PDF</strong>
+          <span>or drag one here</span>
+        </span>
+      </span>
+    </label>
+    <% if (summary.report_file) { %>
+      <div class="hint">Current file: <a href="<%= summary.report_file %>" target="_blank">view</a> — choosing a new one replaces it.</div>
+    <% } %>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Save summary</button>
+</form>
+
+<%- include('../../partials/admin_footer') %>
